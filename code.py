@@ -1,5 +1,8 @@
-
+#from inc_exp import *
 import streamlit as st
+gm="transactions"
+if gm not in st.session_state:
+    st.session_state.gm = []
 st.sidebar.header("Personal Expense Tracker")
 page = st.sidebar.radio("Choose One",["Home","Add Transaction","View Transactions","Summary"])
 
@@ -34,6 +37,14 @@ elif page.lower()=="add transaction":
              st.warning("Please enter above fields")
          else:
              st.success("Transaction Added Successfully")
+             st.session_state.gm.append(
+                {
+                   "type": "Income",
+                   "category": source,
+                   "amount": amount,
+                   "date": format,
+                   "description": dis
+                })
     elif transaction=="Expense":
         cat=st.selectbox("Expense category", ['',"Food","Travel","Shopping","Bills","Education","Medical","Others"])
         amount=int(st.number_input("Enter the amount:"))
@@ -46,7 +57,15 @@ elif page.lower()=="add transaction":
              st.warning("Please enter above fields")
             else:
                st.success("Transaction Added Successfully")
-        
+               st.session_state.gm.append({
+                  "type": "Expense",
+                  "category": cat,
+                  "amount": amount,
+                  "date": format,
+                  "description": dis
+                  })
+    else:
+       st.write("Invalid input")  
 
     
 
